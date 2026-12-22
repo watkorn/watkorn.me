@@ -14,7 +14,7 @@
     <link rel="alternate" type="application/rss+xml" title="WATKORN.ME blog" href="/rss.xml" />
     <script src="/theme-init.js"></script>
     <link rel="preload" href="/assets/mali-latin-400-normal-Cuc6Ykl8.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/mali-latin-600-normal-B9TiUNpT.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/mali-latin-700-normal-UA1FHiAM.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/mali-thai-400-normal-BO7A3bLZ.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/mali-thai-600-normal-DlTx3OsB.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/mali-thai-700-normal-DjdebB47.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="/assets/index-CEqpjYZM.js"></script>
+    <script type="module" crossorigin src="/assets/index-qrLMHDsp.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BnZLpMql.css">
   </head>
   <body>
@@ -37,17 +37,17 @@ watkorn@me:~$ <span class="hljs-built_in">cat</span> flag.txt
 <h2 id="ด่าน-2-ซ่อนไว้ต่อหน้าต่อตา-20-แต้ม">ด่าน 2: ซ่อนไว้ต่อหน้าต่อตา (20 แต้ม)<a class="heading-anchor" href="#ด่าน-2-ซ่อนไว้ต่อหน้าต่อตา-20-แต้ม" aria-label="ลิงก์ไปหัวข้อนี้: ด่าน 2: ซ่อนไว้ต่อหน้าต่อตา (20 แต้ม)">#</a></h2>
 <p><em>&quot;ls แสดงไฟล์ แต่ ls -la แสดงทุกไฟล์&quot;</em></p>
 <p>บน Linux ไฟล์ที่ขึ้นต้นด้วยจุดจะไม่โผล่ตอนสั่ง <code>ls</code> เฉยๆ ต้องเติม <code>-a</code> (all) และ <code>-l</code> (long):</p>
-<pre><code class="hljs language-bash">watkorn@me:~$ <span class="hljs-built_in">ls</span> -la
+<pre><code class="hljs language-bash">watkorn@me:~$ <span class="hljs-built_in">ls</span> <span class="hljs-attr">-la</span>
 drwxr-xr-x 3 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 .
 drwxr-xr-x 3 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 ..
 drwx------ 2 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 .secret
--rw-r--r-- 1 watkorn <span class="hljs-built_in">users</span>   67 Oct 8 2025 flag.txt
--rw-r--r-- 1 watkorn <span class="hljs-built_in">users</span>  123 Oct 8 2025 README.md
+<span class="hljs-attr">-rw-r--r--</span> 1 watkorn <span class="hljs-built_in">users</span>   67 Oct 8 2025 flag.txt
+<span class="hljs-attr">-rw-r--r--</span> 1 watkorn <span class="hljs-built_in">users</span>  123 Oct 8 2025 README.md
 watkorn@me:~$ <span class="hljs-built_in">cd</span> .secret
 watkorn@me:~/.secret$ <span class="hljs-built_in">cat</span> note.b64
 d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 </code></pre><p>นามสกุล <code>.b64</code> ฟ้องชัด: มีแต่ตัวอักษรกับตัวเลข และความยาวหารด้วย 4 ลงตัว ร้องตะโกนว่า <strong>Base64</strong> เอาไป decode ที่ไหนก็ได้ยกเว้น terminal ของเว็บนี้:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9&#x27;</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span>
 </code></pre><p>หรือใช้ <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a> กับ operation &quot;From Base64&quot;</p>
 <details>
 <summary>ดู flag</summary><p><code>watkorn{d0tf1l3s_4r3_n0t_s3cr3ts}</code></p>
@@ -55,7 +55,7 @@ d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 <h2 id="ด่าน-3-ดูซอร์สโค้ด-30-แต้ม">ด่าน 3: ดูซอร์สโค้ด (30 แต้ม)<a class="heading-anchor" href="#ด่าน-3-ดูซอร์สโค้ด-30-แต้ม" aria-label="ลิงก์ไปหัวข้อนี้: ด่าน 3: ดูซอร์สโค้ด (30 แต้ม)">#</a></h2>
 <p><em>&quot;หน้าที่เห็นไม่ใช่ทั้งหมดของหน้าเว็บ&quot;</em></p>
 <p>สิ่งที่เบราว์เซอร์แสดงเป็นแค่ส่วนหนึ่งของสิ่งที่เซิร์ฟเวอร์ส่งมา เปิด HTML ดิบๆ ด้วย <strong>Ctrl+U</strong> (หรือ <code>view-source:https://watkorn.me/</code>) หรือดึงมาดูเลย:</p>
-<pre><code class="hljs language-bash">curl -s https://watkorn.me/ | grep -i <span class="hljs-string">&quot;note to self&quot;</span>
+<pre><code class="hljs language-bash">curl <span class="hljs-attr">-s</span> https://watkorn.me/ | grep <span class="hljs-attr">-i</span> <span class="hljs-string">&quot;note to self&quot;</span>
 </code></pre><p>แถวๆ ต้น <code>&lt;body&gt;</code> มี HTML comment อยู่:</p>
 <pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- note to self (level 3): jngxbea{i13j_f0hep3_o3s0e3_l0h_u4px}  ·  rot13, obviously --&gt;</span>
 </code></pre><p>มันบอกวิธีเข้ารหัสมาให้ด้วยซ้ำ ROT13 เลื่อนตัวอักษรแต่ละตัวไป 13 ตำแหน่ง ทำซ้ำสองรอบก็กลับมาที่เดิม:</p>
@@ -67,13 +67,13 @@ d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 <h2 id="ด่าน-4-สำหรับหุ่นยนต์เท่านั้น-40-แต้ม">ด่าน 4: สำหรับหุ่นยนต์เท่านั้น (40 แต้ม)<a class="heading-anchor" href="#ด่าน-4-สำหรับหุ่นยนต์เท่านั้น-40-แต้ม" aria-label="ลิงก์ไปหัวข้อนี้: ด่าน 4: สำหรับหุ่นยนต์เท่านั้น (40 แต้ม)">#</a></h2>
 <p><em>&quot;crawler ที่มีมารยาทจะอ่านไฟล์หนึ่งก่อนเสมอ ลองทำตัวไม่มีมารยาทดู&quot;</em></p>
 <p>ไฟล์นั้นคือ <code>/robots.txt</code> คำขอร้องแบบสุภาพถึง search engine ว่าอย่าเก็บหน้าไหนเข้า index:</p>
-<pre><code class="hljs language-bash">curl -s https://watkorn.me/robots.txt
+<pre><code class="hljs language-bash">curl <span class="hljs-attr">-s</span> https://watkorn.me/robots.txt
 </code></pre><pre><code class="hljs">User-agent: *
 Disallow: /y3t1-l41r/
 </code></pre><p>&quot;ช่วยอย่าไปดู /y3t1-l41r/ นะ&quot; ก็คือคำเชิญดีๆ นี่เอง เข้าไปที่<a href="/y3t1-l41r/">ถ้ำของเยติ</a> แล้วจะเจอกำแพง byte: <code>77 61 74 6b 6f 72 6e 7b …</code> นั่นคือ <strong>hex</strong> ตัวอักษรทุกคู่คือหนึ่ง byte และ <code>77 61 74</code> ก็คือ <code>wat</code> แปลงกลับได้แบบนี้:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;</span> | xxd -r -p
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;</span> | xxd <span class="hljs-attr">-r</span> <span class="hljs-attr">-p</span>
 </code></pre><p>ไม่มี <code>xxd</code>? ใช้ Python ได้ทุกที่ (หรือ &quot;From Hex&quot; ใน CyberChef ก็ได้):</p>
-<pre><code class="hljs language-bash">python3 -c <span class="hljs-string">&quot;print(bytes.fromhex(&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;).decode())&quot;</span>
+<pre><code class="hljs language-bash">python3 <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;print(bytes.fromhex(&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;).decode())&quot;</span>
 </code></pre><details>
 <summary>ดู flag</summary><p><code>watkorn{r0b0ts_txt_1s_4_tr34sur3_m4p}</code></p>
 </details><p><strong>บทเรียน:</strong> <code>robots.txt</code> <strong>ไม่ใช่ access control</strong> มันคือรายชื่อ path ที่มีคนอยากซ่อนพอดี เลยเป็นหนึ่งในไฟล์แรกๆ ที่ต้องเช็กในทุกโจทย์ web และทุกการทำ recon</p>
@@ -84,11 +84,11 @@ Disallow: /y3t1-l41r/
 </code></pre><p>(ส่วนหลัง <code>yeti-</code> คือ content hash ของคุณอาจไม่ตรงกับนี้) เปิดไฟล์ SVG นั้นในแท็บใหม่แล้วดู source SVG ก็คือ XML ธรรมดา และข้างๆ ภาพวาดมี element <code>&lt;metadata&gt;</code> ที่เบราว์เซอร์ไม่เคยแสดงผล:</p>
 <pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">metadata</span>&gt;</span>yeti-says: d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==<span class="hljs-tag">&lt;/<span class="hljs-name">metadata</span>&gt;</span>
 </code></pre><p><code>==</code> ที่ต่อท้ายคือ padding ของ Base64 อีกแล้ว:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==&#x27;</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span>
 </code></pre><p>สายบรรทัดคำสั่ง ไม่ต้องเปิด DevTools:</p>
-<pre><code class="hljs language-bash">js=$(curl -s https://watkorn.me/ | grep -o <span class="hljs-string">&#x27;/assets/index-[^&quot;]*\.js&#x27;</span>)
-svg=$(curl -s <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$js</span>&quot;</span> | grep -o <span class="hljs-string">&#x27;/assets/yeti-[^&quot;`]*\.svg&#x27;</span> | <span class="hljs-built_in">head</span> -1)
-curl -s <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$svg</span>&quot;</span> | grep -o <span class="hljs-string">&#x27;yeti-says: [^&lt;]*&#x27;</span>
+<pre><code class="hljs language-bash">js=$(curl <span class="hljs-attr">-s</span> https://watkorn.me/ | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;/assets/index-[^&quot;]*\.js&#x27;</span>)
+svg=$(curl <span class="hljs-attr">-s</span> <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$js</span>&quot;</span> | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;/assets/yeti-[^&quot;`]*\.svg&#x27;</span> | <span class="hljs-built_in">head</span> <span class="hljs-attr">-1</span>)
+curl <span class="hljs-attr">-s</span> <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$svg</span>&quot;</span> | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;yeti-says: [^&lt;]*&#x27;</span>
 </code></pre><details>
 <summary>ดู flag</summary><p><code>watkorn{p1x3ls_c4n_h1d3_st4ff_t00}</code></p>
 </details><p><strong>บทเรียน:</strong> รูปภาพพกข้อมูลได้ SVG เป็นไฟล์ข้อความที่ใส่ metadata, comment หรือแม้แต่ script ได้ เว็บจริงจึงต้อง sanitise SVG ที่ผู้ใช้อัปโหลด และโจทย์ steganography ก็ชอบไฟล์รูปด้วยเหตุผลนี้</p>

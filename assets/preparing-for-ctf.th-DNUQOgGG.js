@@ -59,7 +59,7 @@ var e={html:`<p>การแข่ง Capture The Flag (CTF) คือวิธ�
 <li><strong>Forensics:</strong> Wireshark, <code>binwalk</code>, <code>exiftool</code>, Volatility 3</li>
 <li><strong>Crypto / แคร็กรหัส:</strong> <code>hashcat</code>, John the Ripper, SageMath หรือ Python เปล่าๆ</li>
 </ul>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install -y python3-pip gdb binwalk exiftool wireshark john hashcat
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install <span class="hljs-attr">-y</span> python3-pip gdb binwalk exiftool wireshark john hashcat
 pip install pwntools
 git <span class="hljs-built_in">clone</span> https://github.com/pwndbg/pwndbg &amp;&amp; <span class="hljs-built_in">cd</span> pwndbg &amp;&amp; ./setup.sh
 </code></pre><h2 id="ซ้อมก่อนถึงวันแข่ง">ซ้อมก่อนถึงวันแข่ง<a class="heading-anchor" href="#ซ้อมก่อนถึงวันแข่ง" aria-label="ลิงก์ไปหัวข้อนี้: ซ้อมก่อนถึงวันแข่ง">#</a></h2>
@@ -75,10 +75,10 @@ git <span class="hljs-built_in">clone</span> https://github.com/pwndbg/pwndbg &a
 <h2 id="10-นาทีแรกของทุกโจทย์">10 นาทีแรกของทุกโจทย์<a class="heading-anchor" href="#10-นาทีแรกของทุกโจทย์" aria-label="ลิงก์ไปหัวข้อนี้: 10 นาทีแรกของทุกโจทย์">#</a></h2>
 <p>ก่อนจะทำอะไรเท่ๆ ให้รันของน่าเบื่อก่อน มันแก้โจทย์ได้มากกว่าที่คิด</p>
 <pre><code class="hljs language-bash">file chall                      <span class="hljs-comment"># ตกลงไฟล์นี้คืออะไรกันแน่?</span>
-strings -n 8 chall | less       <span class="hljs-comment"># ข้อความที่อ่านออก บางทีก็คือ flag เลย</span>
+strings <span class="hljs-attr">-n</span> 8 chall | less       <span class="hljs-comment"># ข้อความที่อ่านออก บางทีก็คือ flag เลย</span>
 exiftool image.png              <span class="hljs-comment"># metadata</span>
-binwalk -e firmware.bin         <span class="hljs-comment"># ไฟล์ที่ซ่อนอยู่ในไฟล์</span>
-checksec --file=./chall         <span class="hljs-comment"># ไบนารีนี้เปิดระบบป้องกันอะไรไว้บ้าง?</span>
+binwalk <span class="hljs-attr">-e</span> firmware.bin         <span class="hljs-comment"># ไฟล์ที่ซ่อนอยู่ในไฟล์</span>
+checksec <span class="hljs-attr">--file</span>=./chall         <span class="hljs-comment"># ไบนารีนี้เปิดระบบป้องกันอะไรไว้บ้าง?</span>
 </code></pre><p>โจทย์ web: อ่าน source ของหน้า เปิด DevTools ดู <code>/robots.txt</code> เช็ก cookie และส่องทุก request ใน Burp</p>
 <h2 id="ระหว่างแข่ง">ระหว่างแข่ง<a class="heading-anchor" href="#ระหว่างแข่ง" aria-label="ลิงก์ไปหัวข้อนี้: ระหว่างแข่ง">#</a></h2>
 <ul>

@@ -15,17 +15,17 @@ watkorn@me:~$ <span class="hljs-built_in">cat</span> flag.txt
 <h2 id="level-2-hidden-in-plain-sight-20-pts">Level 2: Hidden in plain sight (20 pts)<a class="heading-anchor" href="#level-2-hidden-in-plain-sight-20-pts" aria-label="Link to this section: Level 2: Hidden in plain sight (20 pts)">#</a></h2>
 <p><em>&quot;ls shows files. ls -la shows all of them.&quot;</em></p>
 <p>On Linux, files starting with a dot are hidden from a plain <code>ls</code>. Add <code>-a</code> (all) and <code>-l</code> (long):</p>
-<pre><code class="hljs language-bash">watkorn@me:~$ <span class="hljs-built_in">ls</span> -la
+<pre><code class="hljs language-bash">watkorn@me:~$ <span class="hljs-built_in">ls</span> <span class="hljs-attr">-la</span>
 drwxr-xr-x 3 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 .
 drwxr-xr-x 3 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 ..
 drwx------ 2 watkorn <span class="hljs-built_in">users</span> 4096 Oct 8 2025 .secret
--rw-r--r-- 1 watkorn <span class="hljs-built_in">users</span>   67 Oct 8 2025 flag.txt
--rw-r--r-- 1 watkorn <span class="hljs-built_in">users</span>  123 Oct 8 2025 README.md
+<span class="hljs-attr">-rw-r--r--</span> 1 watkorn <span class="hljs-built_in">users</span>   67 Oct 8 2025 flag.txt
+<span class="hljs-attr">-rw-r--r--</span> 1 watkorn <span class="hljs-built_in">users</span>  123 Oct 8 2025 README.md
 watkorn@me:~$ <span class="hljs-built_in">cd</span> .secret
 watkorn@me:~/.secret$ <span class="hljs-built_in">cat</span> note.b64
 d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 </code></pre><p>The <code>.b64</code> extension gives it away: letters, digits and a length that&#39;s a multiple of 4 all scream <strong>Base64</strong>. Decode it anywhere except the site&#39;s terminal:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9&#x27;</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span>
 </code></pre><p>Or use <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a> with the &quot;From Base64&quot; operation.</p>
 <details>
 <summary>Show flag</summary><p><code>watkorn{d0tf1l3s_4r3_n0t_s3cr3ts}</code></p>
@@ -33,7 +33,7 @@ d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 <h2 id="level-3-view-source-30-pts">Level 3: View source (30 pts)<a class="heading-anchor" href="#level-3-view-source-30-pts" aria-label="Link to this section: Level 3: View source (30 pts)">#</a></h2>
 <p><em>&quot;The page you see isn&#39;t the whole page.&quot;</em></p>
 <p>What the browser renders is only part of what the server sends. Open the raw HTML with <strong>Ctrl+U</strong> (or <code>view-source:https://watkorn.me/</code>), or fetch it:</p>
-<pre><code class="hljs language-bash">curl -s https://watkorn.me/ | grep -i <span class="hljs-string">&quot;note to self&quot;</span>
+<pre><code class="hljs language-bash">curl <span class="hljs-attr">-s</span> https://watkorn.me/ | grep <span class="hljs-attr">-i</span> <span class="hljs-string">&quot;note to self&quot;</span>
 </code></pre><p>Near the top of <code>&lt;body&gt;</code> there&#39;s an HTML comment:</p>
 <pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- note to self (level 3): jngxbea{i13j_f0hep3_o3s0e3_l0h_u4px}  ·  rot13, obviously --&gt;</span>
 </code></pre><p>It even tells you the cipher. ROT13 shifts every letter 13 places, and applying it twice gets you back where you started:</p>
@@ -45,13 +45,13 @@ d2F0a29ybntkMHRmMWwzc180cjNfbjB0X3MzY3IzdHN9
 <h2 id="level-4-robots-only-40-pts">Level 4: Robots only (40 pts)<a class="heading-anchor" href="#level-4-robots-only-40-pts" aria-label="Link to this section: Level 4: Robots only (40 pts)">#</a></h2>
 <p><em>&quot;Every well-behaved crawler reads one file before anything else. Be badly behaved.&quot;</em></p>
 <p>That file is <code>/robots.txt</code>, a polite request to search engines about what not to index:</p>
-<pre><code class="hljs language-bash">curl -s https://watkorn.me/robots.txt
+<pre><code class="hljs language-bash">curl <span class="hljs-attr">-s</span> https://watkorn.me/robots.txt
 </code></pre><pre><code class="hljs">User-agent: *
 Disallow: /y3t1-l41r/
 </code></pre><p>&quot;Please don&#39;t look at /y3t1-l41r/&quot; is basically an invitation. Visit <a href="/y3t1-l41r/">the yeti&#39;s lair</a> and you&#39;ll find a wall of bytes: <code>77 61 74 6b 6f 72 6e 7b …</code>. That&#39;s <strong>hex</strong>: every pair of characters is one byte, and <code>77 61 74</code> is <code>wat</code>. Convert it back:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;</span> | xxd -r -p
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;</span> | xxd <span class="hljs-attr">-r</span> <span class="hljs-attr">-p</span>
 </code></pre><p>No <code>xxd</code>? Python works anywhere (and CyberChef&#39;s &quot;From Hex&quot; does too):</p>
-<pre><code class="hljs language-bash">python3 -c <span class="hljs-string">&quot;print(bytes.fromhex(&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;).decode())&quot;</span>
+<pre><code class="hljs language-bash">python3 <span class="hljs-attr">-c</span> <span class="hljs-string">&quot;print(bytes.fromhex(&#x27;77 61 74 6b 6f 72 6e 7b 72 30 62 30 74 73 5f 74 78 74 5f 31 73 5f 34 5f 74 72 33 34 73 75 72 33 5f 6d 34 70 7d&#x27;).decode())&quot;</span>
 </code></pre><details>
 <summary>Show flag</summary><p><code>watkorn{r0b0ts_txt_1s_4_tr34sur3_m4p}</code></p>
 </details><p><strong>Lesson:</strong> <code>robots.txt</code> is <strong>not access control</strong>. It lists exactly the paths someone wanted to hide, which makes it one of the first files to check in any web challenge or recon.</p>
@@ -62,11 +62,11 @@ Disallow: /y3t1-l41r/
 </code></pre><p>(the part after <code>yeti-</code> is a content hash, so yours may differ). Open that SVG file directly in a new tab and view its source. SVG is just XML, and next to the drawing there&#39;s a <code>&lt;metadata&gt;</code> element the browser never renders:</p>
 <pre><code class="hljs language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">metadata</span>&gt;</span>yeti-says: d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==<span class="hljs-tag">&lt;/<span class="hljs-name">metadata</span>&gt;</span>
 </code></pre><p>The <code>==</code> padding at the end is a Base64 tell, again:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+<pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;d2F0a29ybntwMXgzbHNfYzRuX2gxZDNfc3Q0ZmZfdDAwfQ==&#x27;</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span>
 </code></pre><p>Command-line route, no DevTools needed:</p>
-<pre><code class="hljs language-bash">js=$(curl -s https://watkorn.me/ | grep -o <span class="hljs-string">&#x27;/assets/index-[^&quot;]*\\.js&#x27;</span>)
-svg=$(curl -s <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$js</span>&quot;</span> | grep -o <span class="hljs-string">&#x27;/assets/yeti-[^&quot;\`]*\\.svg&#x27;</span> | <span class="hljs-built_in">head</span> -1)
-curl -s <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$svg</span>&quot;</span> | grep -o <span class="hljs-string">&#x27;yeti-says: [^&lt;]*&#x27;</span>
+<pre><code class="hljs language-bash">js=$(curl <span class="hljs-attr">-s</span> https://watkorn.me/ | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;/assets/index-[^&quot;]*\\.js&#x27;</span>)
+svg=$(curl <span class="hljs-attr">-s</span> <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$js</span>&quot;</span> | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;/assets/yeti-[^&quot;\`]*\\.svg&#x27;</span> | <span class="hljs-built_in">head</span> <span class="hljs-attr">-1</span>)
+curl <span class="hljs-attr">-s</span> <span class="hljs-string">&quot;https://watkorn.me<span class="hljs-variable">$svg</span>&quot;</span> | grep <span class="hljs-attr">-o</span> <span class="hljs-string">&#x27;yeti-says: [^&lt;]*&#x27;</span>
 </code></pre><details>
 <summary>Show flag</summary><p><code>watkorn{p1x3ls_c4n_h1d3_st4ff_t00}</code></p>
 </details><p><strong>Lesson:</strong> images can carry data. SVGs are text files that can hold metadata, comments and even scripts. That&#39;s why real sites sanitise user-uploaded SVGs, and why steganography challenges love image files.</p>

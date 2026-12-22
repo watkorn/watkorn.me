@@ -59,7 +59,7 @@ var e={html:`<p>Capture The Flag (CTF) competitions are the most fun way to lear
 <li><strong>Forensics:</strong> Wireshark, <code>binwalk</code>, <code>exiftool</code>, Volatility 3</li>
 <li><strong>Crypto / cracking:</strong> <code>hashcat</code>, John the Ripper, SageMath or plain Python</li>
 </ul>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install -y python3-pip gdb binwalk exiftool wireshark john hashcat
+<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install <span class="hljs-attr">-y</span> python3-pip gdb binwalk exiftool wireshark john hashcat
 pip install pwntools
 git <span class="hljs-built_in">clone</span> https://github.com/pwndbg/pwndbg &amp;&amp; <span class="hljs-built_in">cd</span> pwndbg &amp;&amp; ./setup.sh
 </code></pre><h2 id="practise-before-the-weekend">Practise before the weekend<a class="heading-anchor" href="#practise-before-the-weekend" aria-label="Link to this section: Practise before the weekend">#</a></h2>
@@ -75,10 +75,10 @@ git <span class="hljs-built_in">clone</span> https://github.com/pwndbg/pwndbg &a
 <h2 id="the-first-10-minutes-of-any-challenge">The first 10 minutes of any challenge<a class="heading-anchor" href="#the-first-10-minutes-of-any-challenge" aria-label="Link to this section: The first 10 minutes of any challenge">#</a></h2>
 <p>Before anything clever, run the boring stuff. It solves more challenges than you&#39;d think.</p>
 <pre><code class="hljs language-bash">file chall                      <span class="hljs-comment"># what is this, really?</span>
-strings -n 8 chall | less       <span class="hljs-comment"># readable text, sometimes the flag itself</span>
+strings <span class="hljs-attr">-n</span> 8 chall | less       <span class="hljs-comment"># readable text, sometimes the flag itself</span>
 exiftool image.png              <span class="hljs-comment"># metadata</span>
-binwalk -e firmware.bin         <span class="hljs-comment"># files hidden inside files</span>
-checksec --file=./chall         <span class="hljs-comment"># which protections does this binary have?</span>
+binwalk <span class="hljs-attr">-e</span> firmware.bin         <span class="hljs-comment"># files hidden inside files</span>
+checksec <span class="hljs-attr">--file</span>=./chall         <span class="hljs-comment"># which protections does this binary have?</span>
 </code></pre><p>For web challenges: read the page source, open DevTools, check <code>/robots.txt</code>, look at cookies, and watch every request in Burp.</p>
 <h2 id="during-the-ctf">During the CTF<a class="heading-anchor" href="#during-the-ctf" aria-label="Link to this section: During the CTF">#</a></h2>
 <ul>
